@@ -2,12 +2,19 @@
 
 One vertical 1080x1920, 30 fps video of 20 to 30 seconds with one eFootball fact. Files in `work/` are not committed.
 
-## Setup
-`npm ci`, then `mkdir -p work && cp kit/example/* work/`. Python needs numpy, scipy and playwright; ffmpeg must be present.
+## Style (the owner chose this on 26 December 2026)
+Fast countdown with funny scenes, as in `kit/example-top5` («5 مهارات تخوّف أي دفاع»). It replaces the calmer «معلومة اليوم» look of `kit/example`.
+- Hook, then 3 to 5 quick items counted down to number 1 (about 4 s each), then a big payoff such as «جووووول!», then the closing.
+- Each item has its own background colour (`rays`), a rank badge, its name, one small animated scene with a joke (sleepy striker, shocked keeper), and a caption of 2 to 4 words timed to the voice.
+- The items must all serve one topic and each must be checked in two sources. If the order is an opinion, write «ترتيبنا» on screen. Do not force a ranking on a topic that has none: count tips or steps instead.
+- Vary topic, scenes and jokes each day; do not repeat the example's scenes.
 
-## Script (simple Gulf Arabic, five short voice clips)
+## Setup
+`npm ci`, then `mkdir -p work && cp kit/example-top5/* work/`. Python needs numpy, scipy and playwright; ffmpeg must be present.
+
+## Script (simple Gulf Arabic, one short voice clip per scene)
 1. Hook, about 3 s: a surprising claim or question. The first frame already shows its text.
-2. The fact. 3. An example shown on the pitch. 4. What the player should do.
+2. The countdown items, each with a short example or what to do. 3. The payoff. 4. A question for the comments.
 5. Always close with: «كل يوم فيديو عن إيفوتبول. تابعنا، ولا تفوتك معلومة باكر!»
 
 Voice: Speko `audio_synthesize`, provider munsit, voice `6kCUvBQ5HWhI7va8QFsQ9NSf`, language ar. One call per clip.
@@ -16,7 +23,7 @@ Transcribe each clip (`audio_transcribe`, language ar) to check the words. Find 
 
 ## Pictures
 `work/scenes.js` defines `S` (scene starts), `END` and `sc` (one function per scene, t in seconds from its start).
-`kit/helpers.js` has the drawing tools: turf, pitch, disc, ball, arrow, tag, jersey, lab, badge, T (text), B (box). See `kit/example/scenes.js`.
+`kit/helpers.js` has the drawing tools: turf, pitch, disc, ball, arrow, tag, jersey, lab, badge, T (text), B (box). See `kit/example/scenes.js`, and `kit/example-top5/scenes.js` for man, keeper, bl (ball), goal, stage, rays, head and cap.
 Design new scenes for each fact; do not just swap the words. Keep text between y=230 and y=1540 and inside x=90 to x=990.
 Colours: yellow Y for the good or attack side, blue BL for defence, red R for a mistake.
 No club badges, game logos, screenshots, real players' faces or real player cards. Label invented numbers «مثال».
